@@ -1,0 +1,50 @@
+{
+  "name": "crawlora/limitless",
+  "description": "PHP client for Crawlora's hosted Limitless TCG API. Access trading-card catalogues, decklists, metagame data, tournament schedules, standings, and statistics.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "limitless",
+    "limitless-tcg",
+    "limitless-api",
+    "limitless-tcg-api",
+    "limitless-scraper",
+    "limitless-tcg-scraper",
+    "limitless-data",
+    "limitless-tcg-data",
+    "limitless-trading-card-catalogues",
+    "limitless-decklists",
+    "limitless-metagame-data",
+    "limitless-tournament-schedules",
+    "limitless-standings",
+    "limitless-statistics"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Limitless\\": "php/src/Crawlora/Limitless/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Limitless\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=limitless-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-limitless",
+    "docs": "https://github.com/Crawlora-org/crawlora-limitless/blob/main/php/README.md"
+  }
+}

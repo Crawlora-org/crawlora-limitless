@@ -1,0 +1,3039 @@
+{
+  "platform": "limitless",
+  "operationCount": 30,
+  "operationIds": [
+    "limitless-card",
+    "limitless-card-page",
+    "limitless-cards",
+    "limitless-deck",
+    "limitless-deck-cards",
+    "limitless-decklist",
+    "limitless-decklists",
+    "limitless-decks",
+    "limitless-filters",
+    "limitless-games",
+    "limitless-onepiece-card",
+    "limitless-onepiece-cards",
+    "limitless-online-metagame",
+    "limitless-online-metagame-filters",
+    "limitless-online-organizer",
+    "limitless-online-pairings",
+    "limitless-online-schedule",
+    "limitless-online-standings",
+    "limitless-online-tournament",
+    "limitless-online-tournaments",
+    "limitless-player",
+    "limitless-players",
+    "limitless-pocket-card",
+    "limitless-pocket-cards",
+    "limitless-tournament",
+    "limitless-tournament-cards",
+    "limitless-tournament-statistics",
+    "limitless-tournaments",
+    "limitless-tournaments-japan",
+    "limitless-tournaments-upcoming"
+  ],
+  "methods": {
+    "card": "limitless-card",
+    "card_page": "limitless-card-page",
+    "cards": "limitless-cards",
+    "deck": "limitless-deck",
+    "deck_cards": "limitless-deck-cards",
+    "decklist": "limitless-decklist",
+    "decklists": "limitless-decklists",
+    "decks": "limitless-decks",
+    "filters": "limitless-filters",
+    "games": "limitless-games",
+    "onepiece_card": "limitless-onepiece-card",
+    "onepiece_cards": "limitless-onepiece-cards",
+    "online_metagame": "limitless-online-metagame",
+    "online_metagame_filters": "limitless-online-metagame-filters",
+    "online_organizer": "limitless-online-organizer",
+    "online_pairings": "limitless-online-pairings",
+    "online_schedule": "limitless-online-schedule",
+    "online_standings": "limitless-online-standings",
+    "online_tournament": "limitless-online-tournament",
+    "online_tournaments": "limitless-online-tournaments",
+    "player": "limitless-player",
+    "players": "limitless-players",
+    "pocket_card": "limitless-pocket-card",
+    "pocket_cards": "limitless-pocket-cards",
+    "tournament": "limitless-tournament",
+    "tournament_cards": "limitless-tournament-cards",
+    "tournament_statistics": "limitless-tournament-statistics",
+    "tournaments": "limitless-tournaments",
+    "tournaments_japan": "limitless-tournaments-japan",
+    "tournaments_upcoming": "limitless-tournaments-upcoming"
+  },
+  "operations": {
+    "limitless-card": {
+      "id": "limitless-card",
+      "method": "GET",
+      "path": "/limitless/card",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "number",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt",
+            "jp",
+            "jp-en"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Set code",
+          "in": "query",
+          "name": "set",
+          "required": true,
+          "type": "string",
+          "x-example": "TEF"
+        },
+        {
+          "description": "Card number in the set",
+          "in": "query",
+          "name": "number",
+          "required": true,
+          "type": "string",
+          "x-example": "97"
+        },
+        {
+          "description": "Card language; defaults to en",
+          "enum": [
+            "en",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt",
+            "jp",
+            "jp-en"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-card-page": {
+      "id": "limitless-card-page",
+      "method": "GET",
+      "path": "/limitless/card/page",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "number",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "source",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "global",
+            "japan"
+          ]
+        },
+        {
+          "name": "all_formats",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Set code",
+          "in": "query",
+          "name": "set",
+          "required": true,
+          "type": "string",
+          "x-example": "TEF"
+        },
+        {
+          "description": "Card number within the set",
+          "in": "query",
+          "name": "number",
+          "required": true,
+          "type": "string",
+          "x-example": "97"
+        },
+        {
+          "description": "global (default) or japan for a City League print",
+          "enum": [
+            "global",
+            "japan"
+          ],
+          "in": "query",
+          "name": "source",
+          "type": "string"
+        },
+        {
+          "description": "Also read the card's full format list (global cards only)",
+          "in": "query",
+          "name": "all_formats",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-cards": {
+      "id": "limitless-cards",
+      "method": "GET",
+      "path": "/limitless/cards",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt",
+            "jp",
+            "jp-en",
+            "all"
+          ]
+        },
+        {
+          "name": "unique",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "prints",
+            "cards",
+            "text"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "set",
+            "name",
+            "type",
+            "usd",
+            "eur",
+            "pokedex",
+            "rarity"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Card name or search syntax (max 200 characters)",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "pikachu"
+        },
+        {
+          "description": "Card language; defaults to en",
+          "enum": [
+            "en",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt",
+            "jp",
+            "jp-en",
+            "all"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        },
+        {
+          "description": "prints = every print, cards = one print per card, text = one per unique text; defaults to prints",
+          "enum": [
+            "prints",
+            "cards",
+            "text"
+          ],
+          "in": "query",
+          "name": "unique",
+          "type": "string"
+        },
+        {
+          "description": "Sort order; defaults to set",
+          "enum": [
+            "set",
+            "name",
+            "type",
+            "usd",
+            "eur",
+            "pokedex",
+            "rarity"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "1-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page; defaults to 50",
+          "enum": [
+            25,
+            50,
+            100
+          ],
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-deck": {
+      "id": "limitless-deck",
+      "method": "GET",
+      "path": "/limitless/deck",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Archetype ID from /limitless/decks",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "284"
+        },
+        {
+          "description": "Variant ID from the variants list; 0 is the archetype without a variant",
+          "in": "query",
+          "name": "variant",
+          "type": "string",
+          "x-example": "3"
+        },
+        {
+          "description": "Format or rotation code for the core cards and results",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "expanded"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-deck-cards": {
+      "id": "limitless-deck-cards",
+      "method": "GET",
+      "path": "/limitless/deck/cards",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "jp",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt"
+          ]
+        },
+        {
+          "name": "mode",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "regular",
+            "bling",
+            "cheapest",
+            "chaos"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Archetype ID from /limitless/decks",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "284"
+        },
+        {
+          "description": "Variant ID from the variants list of /limitless/deck",
+          "in": "query",
+          "name": "variant",
+          "type": "string",
+          "x-example": "3"
+        },
+        {
+          "description": "Format: standard, expanded, standard-jp, expanded-jp or a rotation code such as TEF-30C from the formats list of a previous response",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "TEF-30C"
+        },
+        {
+          "description": "Card language; defaults to en",
+          "enum": [
+            "en",
+            "jp",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        },
+        {
+          "description": "Print version; defaults to regular",
+          "enum": [
+            "regular",
+            "bling",
+            "cheapest",
+            "chaos"
+          ],
+          "in": "query",
+          "name": "mode",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-decklist": {
+      "id": "limitless-decklist",
+      "method": "GET",
+      "path": "/limitless/decklist",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "source",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "global",
+            "japan"
+          ]
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "jp",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt"
+          ]
+        },
+        {
+          "name": "mode",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "regular",
+            "bling",
+            "cheapest",
+            "chaos"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Decklist ID",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "29493"
+        },
+        {
+          "description": "Results database; defaults to global",
+          "enum": [
+            "global",
+            "japan"
+          ],
+          "in": "query",
+          "name": "source",
+          "type": "string"
+        },
+        {
+          "description": "Card language; defaults to en",
+          "enum": [
+            "en",
+            "jp",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        },
+        {
+          "description": "Print shown for each card; defaults to regular",
+          "enum": [
+            "regular",
+            "bling",
+            "cheapest",
+            "chaos"
+          ],
+          "in": "query",
+          "name": "mode",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-decklists": {
+      "id": "limitless-decklists",
+      "method": "GET",
+      "path": "/limitless/decklists",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "last",
+            "rank"
+          ]
+        },
+        {
+          "name": "time",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "regional",
+            "international",
+            "worlds",
+            "special",
+            "national",
+            "cl",
+            "rl",
+            "pbl",
+            "mbl",
+            "online",
+            "players_cup",
+            "invitational"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "eu",
+            "na",
+            "la",
+            "oc",
+            "asia",
+            "other"
+          ]
+        },
+        {
+          "name": "division",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "ma",
+            "sr",
+            "jr"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Order; defaults to last",
+          "enum": [
+            "last",
+            "rank"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated time windows or season codes",
+          "in": "query",
+          "name": "time",
+          "type": "string",
+          "x-example": "12months"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated event types",
+          "in": "query",
+          "items": {
+            "enum": [
+              "regional",
+              "international",
+              "worlds",
+              "special",
+              "national",
+              "cl",
+              "rl",
+              "pbl",
+              "mbl",
+              "online",
+              "players_cup",
+              "invitational"
+            ],
+            "type": "string"
+          },
+          "name": "type",
+          "type": "array"
+        },
+        {
+          "description": "Comma-separated formats or rotation codes",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "standard"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated regions",
+          "in": "query",
+          "items": {
+            "enum": [
+              "eu",
+              "na",
+              "la",
+              "oc",
+              "asia",
+              "other"
+            ],
+            "type": "string"
+          },
+          "name": "region",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated divisions",
+          "in": "query",
+          "items": {
+            "enum": [
+              "ma",
+              "sr",
+              "jr"
+            ],
+            "type": "string"
+          },
+          "name": "division",
+          "type": "array"
+        },
+        {
+          "description": "1-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page",
+          "enum": [
+            25,
+            50,
+            100
+          ],
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-decks": {
+      "id": "limitless-decks",
+      "method": "GET",
+      "path": "/limitless/decks",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "rank",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "points",
+            "money",
+            "day2s",
+            "cuts",
+            "wins"
+          ]
+        },
+        {
+          "name": "time",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "regional",
+            "international",
+            "worlds",
+            "special",
+            "national",
+            "cl",
+            "rl",
+            "pbl",
+            "mbl",
+            "online",
+            "players_cup",
+            "invitational"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "eu",
+            "na",
+            "la",
+            "oc",
+            "asia",
+            "other"
+          ]
+        },
+        {
+          "name": "division",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "ma",
+            "sr",
+            "jr"
+          ]
+        },
+        {
+          "name": "variants",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Archetype name search",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "dragapult"
+        },
+        {
+          "description": "Ranking metric; defaults to points",
+          "enum": [
+            "points",
+            "money",
+            "day2s",
+            "cuts",
+            "wins"
+          ],
+          "in": "query",
+          "name": "rank",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated time windows or season codes",
+          "in": "query",
+          "name": "time",
+          "type": "string",
+          "x-example": "12months"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated event types",
+          "in": "query",
+          "items": {
+            "enum": [
+              "regional",
+              "international",
+              "worlds",
+              "special",
+              "national",
+              "cl",
+              "rl",
+              "pbl",
+              "mbl",
+              "online",
+              "players_cup",
+              "invitational"
+            ],
+            "type": "string"
+          },
+          "name": "type",
+          "type": "array"
+        },
+        {
+          "description": "Comma-separated formats or rotation codes",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "standard"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated regions",
+          "in": "query",
+          "items": {
+            "enum": [
+              "eu",
+              "na",
+              "la",
+              "oc",
+              "asia",
+              "other"
+            ],
+            "type": "string"
+          },
+          "name": "region",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated divisions",
+          "in": "query",
+          "items": {
+            "enum": [
+              "ma",
+              "sr",
+              "jr"
+            ],
+            "type": "string"
+          },
+          "name": "division",
+          "type": "array"
+        },
+        {
+          "description": "Split archetypes into variants",
+          "in": "query",
+          "name": "variants",
+          "type": "boolean"
+        },
+        {
+          "description": "1-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page",
+          "enum": [
+            25,
+            50,
+            100
+          ],
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-filters": {
+      "id": "limitless-filters",
+      "method": "GET",
+      "path": "/limitless/filters",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-games": {
+      "id": "limitless-games",
+      "method": "GET",
+      "path": "/limitless/games",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-onepiece-card": {
+      "id": "limitless-onepiece-card",
+      "method": "GET",
+      "path": "/limitless/onepiece/card",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "jp"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Card ID",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "OP01-001"
+        },
+        {
+          "description": "Print variant; 0 (default) is the base print",
+          "in": "query",
+          "name": "variant",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Text language; defaults to en",
+          "enum": [
+            "en",
+            "jp"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-onepiece-cards": {
+      "id": "limitless-onepiece-cards",
+      "method": "GET",
+      "path": "/limitless/onepiece/cards",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "jp",
+            "all"
+          ]
+        },
+        {
+          "name": "unique",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "prints",
+            "cards",
+            "text"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "set",
+            "id",
+            "name",
+            "category",
+            "color",
+            "cost",
+            "power",
+            "rarity",
+            "usd",
+            "eur"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Card name or Limitless search syntax (max 200 characters)",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "luffy"
+        },
+        {
+          "description": "Card language; defaults to en",
+          "enum": [
+            "en",
+            "jp",
+            "all"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        },
+        {
+          "description": "prints (default), cards (one print per card) or text (one print per language)",
+          "enum": [
+            "prints",
+            "cards",
+            "text"
+          ],
+          "in": "query",
+          "name": "unique",
+          "type": "string"
+        },
+        {
+          "description": "Sort order; defaults to set",
+          "enum": [
+            "set",
+            "id",
+            "name",
+            "category",
+            "color",
+            "cost",
+            "power",
+            "rarity",
+            "usd",
+            "eur"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "1-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page; defaults to 50",
+          "enum": [
+            25,
+            50,
+            100
+          ],
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-online-metagame": {
+      "id": "limitless-online-metagame",
+      "method": "GET",
+      "path": "/limitless/online/metagame",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "PTCG",
+            "OP",
+            "DCG",
+            "POCKET"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "rotation",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "combine",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game; defaults to PTCG",
+          "enum": [
+            "PTCG",
+            "OP",
+            "DCG",
+            "POCKET"
+          ],
+          "in": "query",
+          "name": "game",
+          "type": "string"
+        },
+        {
+          "description": "Format value for the game from /limitless/online/metagame/filters (PTCG standard, expanded, block, Worlds, WOTC and other formats; OP standard or extra; DCG standard or uc; POCKET standard or noex)",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "standard"
+        },
+        {
+          "description": "Set window code from /limitless/online/metagame/filters, for formats that have set windows",
+          "in": "query",
+          "name": "set",
+          "type": "string",
+          "x-example": "DLR"
+        },
+        {
+          "description": "Rotation year of the set; required with set for the PTCG standard format, rejected elsewhere",
+          "in": "query",
+          "name": "rotation",
+          "type": "string",
+          "x-example": "2026"
+        },
+        {
+          "description": "Combine related deck variants into one archetype (PTCG, DCG and POCKET only)",
+          "in": "query",
+          "name": "combine",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-online-metagame-filters": {
+      "id": "limitless-online-metagame-filters",
+      "method": "GET",
+      "path": "/limitless/online/metagame/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "PTCG",
+            "OP",
+            "DCG",
+            "POCKET"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game; defaults to PTCG",
+          "enum": [
+            "PTCG",
+            "OP",
+            "DCG",
+            "POCKET"
+          ],
+          "in": "query",
+          "name": "game",
+          "type": "string"
+        },
+        {
+          "description": "Format whose set windows to list; defaults to the game's default format",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "standard"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-online-organizer": {
+      "id": "limitless-online-organizer",
+      "method": "GET",
+      "path": "/limitless/online/organizer",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Organizer ID",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-online-pairings": {
+      "id": "limitless-online-pairings",
+      "method": "GET",
+      "path": "/limitless/online/pairings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "24-character tournament ID",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "6afa7002ee43ef7891475ea2"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-online-schedule": {
+      "id": "limitless-online-schedule",
+      "method": "GET",
+      "path": "/limitless/online/schedule",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "status",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "upcoming",
+            "ongoing",
+            "completed"
+          ]
+        },
+        {
+          "name": "game",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "PTCG",
+            "VGC",
+            "OP",
+            "DCG",
+            "FW",
+            "DBS",
+            "BSS",
+            "GUNDAM",
+            "LORCANA",
+            "SWU",
+            "RB",
+            "POCKET",
+            "PGO",
+            "other"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "platform",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "PTCGL",
+            "PTCGO",
+            "SIM",
+            "CAM",
+            "SWITCH",
+            "PB",
+            "TTS"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "online",
+            "irl",
+            "3v3",
+            "featured",
+            "special",
+            "multideck"
+          ]
+        },
+        {
+          "name": "time",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Which list; defaults to upcoming",
+          "enum": [
+            "upcoming",
+            "ongoing",
+            "completed"
+          ],
+          "in": "query",
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated game IDs from /limitless/games",
+          "in": "query",
+          "items": {
+            "enum": [
+              "PTCG",
+              "VGC",
+              "OP",
+              "DCG",
+              "FW",
+              "DBS",
+              "BSS",
+              "GUNDAM",
+              "LORCANA",
+              "SWU",
+              "RB",
+              "POCKET",
+              "PGO",
+              "other"
+            ],
+            "type": "string"
+          },
+          "name": "game",
+          "type": "array"
+        },
+        {
+          "description": "Comma-separated format IDs from /limitless/games",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "STANDARD"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated platform codes",
+          "in": "query",
+          "items": {
+            "enum": [
+              "PTCGL",
+              "PTCGO",
+              "SIM",
+              "CAM",
+              "SWITCH",
+              "PB",
+              "TTS"
+            ],
+            "type": "string"
+          },
+          "name": "platform",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated tournament types and tags",
+          "in": "query",
+          "items": {
+            "enum": [
+              "online",
+              "irl",
+              "3v3",
+              "featured",
+              "special",
+              "multideck"
+            ],
+            "type": "string"
+          },
+          "name": "type",
+          "type": "array"
+        },
+        {
+          "description": "Completed only: all or a window such as 7days, 4weeks, 3months or 90days; omitted means the past 4 weeks",
+          "in": "query",
+          "name": "time",
+          "type": "string",
+          "x-example": "7days"
+        },
+        {
+          "description": "Completed only: 1-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Completed only: rows per page",
+          "enum": [
+            25,
+            50,
+            100
+          ],
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-online-standings": {
+      "id": "limitless-online-standings",
+      "method": "GET",
+      "path": "/limitless/online/standings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "24-character tournament ID",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "6afa7002ee43ef7891475ea2"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-online-tournament": {
+      "id": "limitless-online-tournament",
+      "method": "GET",
+      "path": "/limitless/online/tournament",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "24-character tournament ID from /limitless/online/tournaments",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "6afa7002ee43ef7891475ea2"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-online-tournaments": {
+      "id": "limitless-online-tournaments",
+      "method": "GET",
+      "path": "/limitless/online/tournaments",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "PTCG",
+            "VGC",
+            "OP",
+            "DCG",
+            "FW",
+            "DBS",
+            "BSS",
+            "GUNDAM",
+            "LORCANA",
+            "SWU",
+            "RB",
+            "POCKET",
+            "PGO",
+            "other"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "organizer_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game ID from /limitless/games",
+          "enum": [
+            "PTCG",
+            "VGC",
+            "OP",
+            "DCG",
+            "FW",
+            "DBS",
+            "BSS",
+            "GUNDAM",
+            "LORCANA",
+            "SWU",
+            "RB",
+            "POCKET",
+            "PGO",
+            "other"
+          ],
+          "in": "query",
+          "name": "game",
+          "type": "string"
+        },
+        {
+          "description": "Format ID of the chosen game from /limitless/games",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "STANDARD"
+        },
+        {
+          "description": "Organizer ID",
+          "in": "query",
+          "name": "organizer_id",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page, 1-500; defaults to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 50
+        },
+        {
+          "description": "1-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-player": {
+      "id": "limitless-player",
+      "method": "GET",
+      "path": "/limitless/player",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "source",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "global",
+            "japan"
+          ]
+        },
+        {
+          "name": "all_results",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "time",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "regional",
+            "international",
+            "worlds",
+            "special",
+            "national",
+            "cl",
+            "rl",
+            "pbl",
+            "mbl",
+            "online",
+            "players_cup",
+            "invitational"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "eu",
+            "na",
+            "la",
+            "oc",
+            "asia",
+            "other"
+          ]
+        },
+        {
+          "name": "division",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "ma",
+            "sr",
+            "jr"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Player ID from /limitless/players (City League IDs such as 0028178916 with source=japan)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "5163"
+        },
+        {
+          "description": "Results database; defaults to global",
+          "enum": [
+            "global",
+            "japan"
+          ],
+          "in": "query",
+          "name": "source",
+          "type": "string"
+        },
+        {
+          "description": "Return the complete tournament history instead of the latest finishes",
+          "in": "query",
+          "name": "all_results",
+          "type": "boolean"
+        },
+        {
+          "description": "With all_results: comma-separated time windows or season codes",
+          "in": "query",
+          "name": "time",
+          "type": "string",
+          "x-example": "2526"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "With all_results: comma-separated event types",
+          "in": "query",
+          "items": {
+            "enum": [
+              "regional",
+              "international",
+              "worlds",
+              "special",
+              "national",
+              "cl",
+              "rl",
+              "pbl",
+              "mbl",
+              "online",
+              "players_cup",
+              "invitational"
+            ],
+            "type": "string"
+          },
+          "name": "type",
+          "type": "array"
+        },
+        {
+          "description": "With all_results: comma-separated formats or rotation codes",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "standard"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "With all_results: comma-separated regions",
+          "in": "query",
+          "items": {
+            "enum": [
+              "eu",
+              "na",
+              "la",
+              "oc",
+              "asia",
+              "other"
+            ],
+            "type": "string"
+          },
+          "name": "region",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "With all_results: comma-separated divisions",
+          "in": "query",
+          "items": {
+            "enum": [
+              "ma",
+              "sr",
+              "jr"
+            ],
+            "type": "string"
+          },
+          "name": "division",
+          "type": "array"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-players": {
+      "id": "limitless-players",
+      "method": "GET",
+      "path": "/limitless/players",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "rank",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "points",
+            "money",
+            "day2s",
+            "cuts",
+            "wins",
+            "awards"
+          ]
+        },
+        {
+          "name": "zone",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "time",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "regional",
+            "international",
+            "worlds",
+            "special",
+            "national",
+            "cl",
+            "rl",
+            "pbl",
+            "mbl",
+            "online",
+            "players_cup",
+            "invitational"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "eu",
+            "na",
+            "la",
+            "oc",
+            "asia",
+            "other"
+          ]
+        },
+        {
+          "name": "division",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "ma",
+            "sr",
+            "jr"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Player name search",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "karjala"
+        },
+        {
+          "description": "Ranking metric; defaults to points",
+          "enum": [
+            "points",
+            "money",
+            "day2s",
+            "cuts",
+            "wins",
+            "awards"
+          ],
+          "in": "query",
+          "name": "rank",
+          "type": "string"
+        },
+        {
+          "description": "Rating zone: all, eu, na, la, oc, asia, other or a two-letter country code from /limitless/filters",
+          "in": "query",
+          "name": "zone",
+          "type": "string",
+          "x-example": "JP"
+        },
+        {
+          "description": "Comma-separated time windows or season codes",
+          "in": "query",
+          "name": "time",
+          "type": "string",
+          "x-example": "2526"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated event types",
+          "in": "query",
+          "items": {
+            "enum": [
+              "regional",
+              "international",
+              "worlds",
+              "special",
+              "national",
+              "cl",
+              "rl",
+              "pbl",
+              "mbl",
+              "online",
+              "players_cup",
+              "invitational"
+            ],
+            "type": "string"
+          },
+          "name": "type",
+          "type": "array"
+        },
+        {
+          "description": "Comma-separated formats or rotation codes",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "standard"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated regions",
+          "in": "query",
+          "items": {
+            "enum": [
+              "eu",
+              "na",
+              "la",
+              "oc",
+              "asia",
+              "other"
+            ],
+            "type": "string"
+          },
+          "name": "region",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated divisions",
+          "in": "query",
+          "items": {
+            "enum": [
+              "ma",
+              "sr",
+              "jr"
+            ],
+            "type": "string"
+          },
+          "name": "division",
+          "type": "array"
+        },
+        {
+          "description": "1-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page",
+          "enum": [
+            25,
+            50,
+            100
+          ],
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-pocket-card": {
+      "id": "limitless-pocket-card",
+      "method": "GET",
+      "path": "/limitless/pocket/card",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "number",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pocket set code from /limitless/pocket/cards",
+          "in": "query",
+          "name": "set",
+          "required": true,
+          "type": "string",
+          "x-example": "A1"
+        },
+        {
+          "description": "Card number in the set",
+          "in": "query",
+          "name": "number",
+          "required": true,
+          "type": "string",
+          "x-example": "227"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-pocket-cards": {
+      "id": "limitless-pocket-cards",
+      "method": "GET",
+      "path": "/limitless/pocket/cards",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unique",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "prints",
+            "cards"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "set",
+            "name",
+            "type",
+            "rarity",
+            "pokedex"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Card name or Limitless search syntax (max 200 characters)",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "pikachu"
+        },
+        {
+          "description": "prints (default, every print) or cards (one print per card)",
+          "enum": [
+            "prints",
+            "cards"
+          ],
+          "in": "query",
+          "name": "unique",
+          "type": "string"
+        },
+        {
+          "description": "Sort order; defaults to set",
+          "enum": [
+            "set",
+            "name",
+            "type",
+            "rarity",
+            "pokedex"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "1-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page; defaults to 50",
+          "enum": [
+            25,
+            50,
+            100
+          ],
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-tournament": {
+      "id": "limitless-tournament",
+      "method": "GET",
+      "path": "/limitless/tournament",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "source",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "global",
+            "japan"
+          ]
+        },
+        {
+          "name": "division",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "masters",
+            "seniors",
+            "juniors"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Tournament ID from /limitless/tournaments or /limitless/tournaments/japan",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "584"
+        },
+        {
+          "description": "Results database; defaults to global",
+          "enum": [
+            "global",
+            "japan"
+          ],
+          "in": "query",
+          "name": "source",
+          "type": "string"
+        },
+        {
+          "description": "Age division of a global event; defaults to masters",
+          "enum": [
+            "masters",
+            "seniors",
+            "juniors"
+          ],
+          "in": "query",
+          "name": "division",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-tournament-cards": {
+      "id": "limitless-tournament-cards",
+      "method": "GET",
+      "path": "/limitless/tournament/cards",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "division",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "masters",
+            "seniors",
+            "juniors"
+          ]
+        },
+        {
+          "name": "deck",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "jp",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt"
+          ]
+        },
+        {
+          "name": "mode",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "regular",
+            "bling",
+            "cheapest",
+            "chaos"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Tournament ID from /limitless/tournaments",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "500"
+        },
+        {
+          "description": "Age division; defaults to masters",
+          "enum": [
+            "masters",
+            "seniors",
+            "juniors"
+          ],
+          "in": "query",
+          "name": "division",
+          "type": "string"
+        },
+        {
+          "description": "Archetype key from the decks list of a previous response, an archetype id with an optional variant such as 267 or 284.30",
+          "in": "query",
+          "name": "deck",
+          "type": "string",
+          "x-example": "284.30"
+        },
+        {
+          "description": "Card language; defaults to en",
+          "enum": [
+            "en",
+            "jp",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "la",
+            "pt"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        },
+        {
+          "description": "Print version; defaults to regular",
+          "enum": [
+            "regular",
+            "bling",
+            "cheapest",
+            "chaos"
+          ],
+          "in": "query",
+          "name": "mode",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-tournament-statistics": {
+      "id": "limitless-tournament-statistics",
+      "method": "GET",
+      "path": "/limitless/tournament/statistics",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "division",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "masters",
+            "seniors",
+            "juniors"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Tournament ID from /limitless/tournaments",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "584"
+        },
+        {
+          "description": "Age division; defaults to masters",
+          "enum": [
+            "masters",
+            "seniors",
+            "juniors"
+          ],
+          "in": "query",
+          "name": "division",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-tournaments": {
+      "id": "limitless-tournaments",
+      "method": "GET",
+      "path": "/limitless/tournaments",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "time",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "regional",
+            "international",
+            "worlds",
+            "special",
+            "national",
+            "cl",
+            "rl",
+            "pbl",
+            "mbl",
+            "online",
+            "players_cup",
+            "invitational"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "eu",
+            "na",
+            "la",
+            "oc",
+            "asia",
+            "other"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Tournament name search (max 200 characters)",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "Gdansk"
+        },
+        {
+          "description": "Comma-separated time windows: modern, legacy, 1months, 3months, 6months, 12months or a season code such as 2526 (2025-2026)",
+          "in": "query",
+          "name": "time",
+          "type": "string",
+          "x-example": "2526"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated event types",
+          "in": "query",
+          "items": {
+            "enum": [
+              "regional",
+              "international",
+              "worlds",
+              "special",
+              "national",
+              "cl",
+              "rl",
+              "pbl",
+              "mbl",
+              "online",
+              "players_cup",
+              "invitational"
+            ],
+            "type": "string"
+          },
+          "name": "type",
+          "type": "array"
+        },
+        {
+          "description": "Comma-separated formats: standard, expanded, standard-jp, expanded-jp or a rotation code such as TEF-30C from /limitless/filters",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "standard"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated regions",
+          "in": "query",
+          "items": {
+            "enum": [
+              "eu",
+              "na",
+              "la",
+              "oc",
+              "asia",
+              "other"
+            ],
+            "type": "string"
+          },
+          "name": "region",
+          "type": "array"
+        },
+        {
+          "description": "1-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page",
+          "enum": [
+            25,
+            50,
+            100
+          ],
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-tournaments-japan": {
+      "id": "limitless-tournaments-japan",
+      "method": "GET",
+      "path": "/limitless/tournaments/japan",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "1-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page",
+          "enum": [
+            25,
+            50,
+            100
+          ],
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "limitless-tournaments-upcoming": {
+      "id": "limitless-tournaments-upcoming",
+      "method": "GET",
+      "path": "/limitless/tournaments/upcoming",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "time",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "regional",
+            "international",
+            "worlds",
+            "special",
+            "national",
+            "cl",
+            "rl",
+            "pbl",
+            "mbl",
+            "online",
+            "players_cup",
+            "invitational"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "eu",
+            "na",
+            "la",
+            "oc",
+            "asia",
+            "other"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated time windows or season codes such as 2627 (2026-2027); legacy and past seasons return no rows",
+          "in": "query",
+          "name": "time",
+          "type": "string",
+          "x-example": "2627"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated event types",
+          "in": "query",
+          "items": {
+            "enum": [
+              "regional",
+              "international",
+              "worlds",
+              "special",
+              "national",
+              "cl",
+              "rl",
+              "pbl",
+              "mbl",
+              "online",
+              "players_cup",
+              "invitational"
+            ],
+            "type": "string"
+          },
+          "name": "type",
+          "type": "array"
+        },
+        {
+          "description": "Comma-separated formats: standard, expanded, standard-jp, expanded-jp or a rotation code",
+          "in": "query",
+          "name": "format",
+          "type": "string",
+          "x-example": "standard"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated regions",
+          "in": "query",
+          "items": {
+            "enum": [
+              "eu",
+              "na",
+              "la",
+              "oc",
+              "asia",
+              "other"
+            ],
+            "type": "string"
+          },
+          "name": "region",
+          "type": "array"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawlora-limitless"
+version = "0.1.0"
+description = "Python client for Crawlora's hosted Limitless TCG API. Access trading-card catalogues, decklists, metagame data, tournament schedules, standings, and statistics."
+readme = "README.md"
+keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "limitless", "limitless-tcg", "limitless-api", "limitless-tcg-api", "limitless-scraper", "limitless-tcg-scraper", "limitless-data", "limitless-tcg-data", "limitless-trading-card-catalogues", "limitless-decklists", "limitless-metagame-data", "limitless-tournament-schedules", "limitless-standings", "limitless-statistics"]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Crawlora" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Typing :: Typed",
+]
+dependencies = ["typing-extensions>=4.7; python_version < '3.11'"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.27"]
+test = ["mypy>=1.11", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=limitless-python-homepage"
+Documentation = "https://crawlora.net/docs?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=limitless-python-api-docs"
+Repository = "https://github.com/Crawlora-org/crawlora-limitless"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crawlora_limitless"]
+
+[tool.setuptools.package-data]
+"crawlora_limitless" = ["py.typed", "*.pyi"]

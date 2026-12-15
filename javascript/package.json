@@ -1,0 +1,34 @@
+{
+  "name": "@crawlora-org/limitless",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted Limitless TCG API. Access trading-card catalogues, decklists, metagame data, tournament schedules, standings, and statistics.",
+  "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=limitless-javascript-homepage",
+  "bugs": { "url": "https://github.com/Crawlora-org/crawlora-limitless/issues" },
+  "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "limitless", "limitless-tcg", "limitless-api", "limitless-tcg-api", "limitless-scraper", "limitless-tcg-scraper", "limitless-data", "limitless-tcg-data", "limitless-trading-card-catalogues", "limitless-decklists", "limitless-metagame-data", "limitless-tournament-schedules", "limitless-standings", "limitless-statistics"],
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Crawlora-org/crawlora-limitless",
+    "directory": "javascript"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "pack:check": "npm pack --dry-run --ignore-scripts",
+    "generate": "python3 ../scripts/generate.py"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}
