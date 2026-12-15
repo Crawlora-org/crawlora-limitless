@@ -1,0 +1,6035 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "limitless.ArchetypeShare": {
+      "properties": {
+        "annotation": {
+          "type": "string"
+        },
+        "icons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "share_pct": {
+          "type": "number"
+        },
+        "url": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "value_text": {
+          "type": "string"
+        },
+        "variant_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.AverageCard": {
+      "properties": {
+        "avg_count": {
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.AverageCardSection": {
+      "properties": {
+        "avg_count": {
+          "type": "number"
+        },
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/limitless.AverageCard"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.AverageChoice": {
+      "properties": {
+        "decklists": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardAbility": {
+      "properties": {
+        "effect": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardAttack": {
+      "properties": {
+        "cost": {
+          "type": "string"
+        },
+        "damage": {
+          "type": "string"
+        },
+        "effect": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardDecklistRef": {
+      "properties": {
+        "decklist_id": {
+          "type": "string"
+        },
+        "decklist_url": {
+          "type": "string"
+        },
+        "icons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "placing": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tournament": {
+          "$ref": "#/definitions/limitless.TournamentRef"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardFormatGroup": {
+      "properties": {
+        "formats": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardLegality"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardLegality": {
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "legal": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardPageResponse": {
+      "properties": {
+        "artist": {
+          "type": "string"
+        },
+        "city_league_decklists_total": {
+          "type": "integer"
+        },
+        "city_league_decklists_url": {
+          "type": "string"
+        },
+        "decklists": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardDecklistRef"
+          },
+          "type": "array"
+        },
+        "decklists_total": {
+          "type": "integer"
+        },
+        "decklists_url": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format_groups": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardFormatGroup"
+          },
+          "type": "array"
+        },
+        "legality": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardLegality"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "prints": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardPrint"
+          },
+          "type": "array"
+        },
+        "regulation_mark": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardPrint": {
+      "properties": {
+        "current": {
+          "type": "boolean"
+        },
+        "number": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "region": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardResponse": {
+      "properties": {
+        "ability": {
+          "$ref": "#/definitions/limitless.CardAbility"
+        },
+        "attacks": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardAttack"
+          },
+          "type": "array"
+        },
+        "card_type": {
+          "type": "string"
+        },
+        "cardmarket_url": {
+          "type": "string"
+        },
+        "effect": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "hp": {
+          "type": "integer"
+        },
+        "language": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "regulation": {
+          "type": "string"
+        },
+        "resistance": {
+          "type": "string"
+        },
+        "retreat": {
+          "type": "integer"
+        },
+        "set": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "string"
+        },
+        "tcgplayer_slug": {
+          "type": "string"
+        },
+        "trait": {
+          "$ref": "#/definitions/limitless.CardAbility"
+        },
+        "translation": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "weakness": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardSummary": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "energy_type": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "japanese": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CardsResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardSummary"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "q": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "unique": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.CoreCard": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "share_pct": {
+          "type": "number"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DeckCardsResponse": {
+      "properties": {
+        "decklist_count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "format_name": {
+          "type": "string"
+        },
+        "formats": {
+          "items": {
+            "$ref": "#/definitions/limitless.AverageChoice"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/limitless.AverageCardSection"
+          },
+          "type": "array"
+        },
+        "total_money_usd": {
+          "type": "integer"
+        },
+        "total_points": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/limitless.DeckVariant"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DeckPlayer": {
+      "properties": {
+        "player": {
+          "$ref": "#/definitions/limitless.PlayerRef"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "rank": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DeckRef": {
+      "properties": {
+        "icons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "variant_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DeckResponse": {
+      "properties": {
+        "core_cards": {
+          "items": {
+            "$ref": "#/definitions/limitless.CoreCard"
+          },
+          "type": "array"
+        },
+        "core_cards_format": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "highlights": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/limitless.DeckResult"
+          },
+          "type": "array"
+        },
+        "stream_matches": {
+          "items": {
+            "$ref": "#/definitions/limitless.StreamMatch"
+          },
+          "type": "array"
+        },
+        "top_players": {
+          "items": {
+            "$ref": "#/definitions/limitless.DeckPlayer"
+          },
+          "type": "array"
+        },
+        "total_money_usd": {
+          "type": "integer"
+        },
+        "total_points": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/limitless.DeckVariant"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DeckResult": {
+      "properties": {
+        "decklist_id": {
+          "type": "string"
+        },
+        "decklist_url": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "icons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "placing": {
+          "type": "integer"
+        },
+        "player": {
+          "$ref": "#/definitions/limitless.PlayerRef"
+        },
+        "tournament": {
+          "$ref": "#/definitions/limitless.TournamentRef"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DeckVariant": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DeckVariantCount": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DecklistCard": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DecklistPlacement": {
+      "properties": {
+        "placing": {
+          "type": "integer"
+        },
+        "player": {
+          "$ref": "#/definitions/limitless.PlayerRef"
+        },
+        "tournament": {
+          "$ref": "#/definitions/limitless.TournamentRef"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DecklistResponse": {
+      "properties": {
+        "card_count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "played_by": {
+          "items": {
+            "$ref": "#/definitions/limitless.DecklistPlacement"
+          },
+          "type": "array"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/limitless.DecklistSection"
+          },
+          "type": "array"
+        },
+        "source": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DecklistSection": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/limitless.DecklistCard"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DecklistSummary": {
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "icons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "placing": {
+          "type": "integer"
+        },
+        "player_name": {
+          "type": "string"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "tournament": {
+          "$ref": "#/definitions/limitless.TournamentRef"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DecklistsResponse": {
+      "properties": {
+        "decklists": {
+          "items": {
+            "$ref": "#/definitions/limitless.DecklistSummary"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.DecksResponse": {
+      "properties": {
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/limitless.ArchetypeShare"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "q": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "variants": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.FilterOption": {
+      "properties": {
+        "group": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.FiltersResponse": {
+      "properties": {
+        "card_languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "card_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "card_unique": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deck_ranks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "decklist_languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "decklist_modes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "decklist_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "divisions": {
+          "items": {
+            "$ref": "#/definitions/limitless.FilterOption"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format_code_pattern": {
+          "type": "string"
+        },
+        "format_codes": {
+          "items": {
+            "$ref": "#/definitions/limitless.FormatGroup"
+          },
+          "type": "array"
+        },
+        "formats": {
+          "items": {
+            "$ref": "#/definitions/limitless.FilterOption"
+          },
+          "type": "array"
+        },
+        "metagame_games": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "onepiece_card_detail_languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "onepiece_card_languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "onepiece_card_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "onepiece_card_unique": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "per_page": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "player_ranks": {
+          "items": {
+            "$ref": "#/definitions/limitless.FilterOption"
+          },
+          "type": "array"
+        },
+        "pocket_card_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pocket_card_unique": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/definitions/limitless.FilterOption"
+          },
+          "type": "array"
+        },
+        "season_pattern": {
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "times": {
+          "items": {
+            "$ref": "#/definitions/limitless.FilterOption"
+          },
+          "type": "array"
+        },
+        "tournament_divisions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "types": {
+          "items": {
+            "$ref": "#/definitions/limitless.FilterOption"
+          },
+          "type": "array"
+        },
+        "zones": {
+          "items": {
+            "$ref": "#/definitions/limitless.FilterOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.Format": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.FormatGroup": {
+      "properties": {
+        "codes": {
+          "items": {
+            "$ref": "#/definitions/limitless.FilterOption"
+          },
+          "type": "array"
+        },
+        "format": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.Game": {
+      "properties": {
+        "formats": {
+          "items": {
+            "$ref": "#/definitions/limitless.GameOption"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "metagame": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "platforms": {
+          "items": {
+            "$ref": "#/definitions/limitless.GameOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.GameOption": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.GamesResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/limitless.Game"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.JapanTournamentSummary": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "prefecture": {
+          "type": "string"
+        },
+        "shop": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "winner_deck": {
+          "$ref": "#/definitions/limitless.DeckRef"
+        },
+        "winner_decklist_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.JapanTournamentsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "tournaments": {
+          "items": {
+            "$ref": "#/definitions/limitless.JapanTournamentSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.MetagameSetOption": {
+      "properties": {
+        "group": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "rotation": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnePieceCardResponse": {
+      "properties": {
+        "attribute": {
+          "type": "string"
+        },
+        "block": {
+          "type": "string"
+        },
+        "cardmarket_url": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "integer"
+        },
+        "counter": {
+          "type": "integer"
+        },
+        "database_id": {
+          "type": "integer"
+        },
+        "effect": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "illustrator": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "life": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "power": {
+          "type": "integer"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "set_slug": {
+          "type": "string"
+        },
+        "style": {
+          "type": "string"
+        },
+        "tcgplayer_id": {
+          "type": "integer"
+        },
+        "tcgplayer_slug": {
+          "type": "string"
+        },
+        "tcgplayer_url": {
+          "type": "string"
+        },
+        "trigger": {
+          "type": "string"
+        },
+        "types": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnePieceCardSummary": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnePieceCardsResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnePieceCardSummary"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "q": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "unique": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineDeck": {
+      "properties": {
+        "icons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineMetagameDeck": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "icons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "losses": {
+          "type": "integer"
+        },
+        "matchups_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "share": {
+          "type": "number"
+        },
+        "share_pct": {
+          "type": "number"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "ties": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "win_rate": {
+          "type": "number"
+        },
+        "win_rate_pct": {
+          "type": "number"
+        },
+        "wins": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineMetagameFiltersResponse": {
+      "properties": {
+        "combine_supported": {
+          "type": "boolean"
+        },
+        "default_set": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "formats": {
+          "items": {
+            "$ref": "#/definitions/limitless.FilterOption"
+          },
+          "type": "array"
+        },
+        "game": {
+          "type": "string"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/limitless.FilterOption"
+          },
+          "type": "array"
+        },
+        "rotation_required": {
+          "type": "boolean"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/limitless.MetagameSetOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineMetagameResponse": {
+      "properties": {
+        "combine": {
+          "type": "boolean"
+        },
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineMetagameDeck"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "format_name": {
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "game_name": {
+          "type": "string"
+        },
+        "match_unit": {
+          "type": "string"
+        },
+        "matches": {
+          "type": "integer"
+        },
+        "players": {
+          "type": "integer"
+        },
+        "set": {
+          "$ref": "#/definitions/limitless.OnlineMetagameSet"
+        },
+        "stats_note": {
+          "type": "string"
+        },
+        "tournaments": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineMetagameSet": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rotation": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineOrganizer": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "logo": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineOrganizerRef": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineOrganizerResponse": {
+      "properties": {
+        "completed": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineScheduleRow"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "description_html": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "in_progress": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineScheduleRow"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineSeries"
+          },
+          "type": "array"
+        },
+        "socials": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineSocialLink"
+          },
+          "type": "array"
+        },
+        "upcoming": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineScheduleRow"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlinePairing": {
+      "properties": {
+        "bans": {
+          "type": "object"
+        },
+        "games": {
+          "type": "object"
+        },
+        "match": {
+          "type": "string"
+        },
+        "phase": {
+          "type": "integer"
+        },
+        "player1": {
+          "type": "string"
+        },
+        "player2": {
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "player1",
+            "player2",
+            "tie",
+            "double_loss",
+            "bye",
+            "tardiness_loss",
+            "pending",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "round": {
+          "type": "integer"
+        },
+        "table": {
+          "type": "integer"
+        },
+        "winner": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlinePairingsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "pairings": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlinePairing"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlinePhase": {
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "phase": {
+          "type": "integer"
+        },
+        "rounds": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlinePlatformRef": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineRecord": {
+      "properties": {
+        "losses": {
+          "type": "integer"
+        },
+        "ties": {
+          "type": "integer"
+        },
+        "wins": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineScheduleResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "tournaments": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineScheduleRow"
+          },
+          "type": "array"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineScheduleRow": {
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "capacity": {
+          "type": "integer"
+        },
+        "date": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "in_person": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "organizer": {
+          "$ref": "#/definitions/limitless.OnlineOrganizerRef"
+        },
+        "platform": {
+          "$ref": "#/definitions/limitless.OnlinePlatformRef"
+        },
+        "players": {
+          "type": "integer"
+        },
+        "register_url": {
+          "type": "string"
+        },
+        "registration_open": {
+          "type": "boolean"
+        },
+        "registrations": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        },
+        "winner": {
+          "$ref": "#/definitions/limitless.OnlineWinnerRef"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineSeries": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tournaments": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineSocialLink": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineStanding": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "deck": {
+          "$ref": "#/definitions/limitless.OnlineDeck"
+        },
+        "decklist": {
+          "type": "object"
+        },
+        "decklists": {
+          "type": "object"
+        },
+        "decks": {
+          "additionalProperties": {
+            "$ref": "#/definitions/limitless.OnlineDeck"
+          },
+          "type": "object"
+        },
+        "drop": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "placing": {
+          "type": "integer"
+        },
+        "player": {
+          "type": "string"
+        },
+        "record": {
+          "$ref": "#/definitions/limitless.OnlineRecord"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineStandingsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "standings": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineStanding"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineTournamentResponse": {
+      "properties": {
+        "banned_cards": {
+          "type": "object"
+        },
+        "date": {
+          "type": "string"
+        },
+        "decklists": {
+          "type": "boolean"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_online": {
+          "type": "boolean"
+        },
+        "is_public": {
+          "type": "boolean"
+        },
+        "multideck": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "organizer": {
+          "$ref": "#/definitions/limitless.OnlineOrganizer"
+        },
+        "phases": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlinePhase"
+          },
+          "type": "array"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "players": {
+          "type": "integer"
+        },
+        "special_rules": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineTournamentSummary": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "organizer_id": {
+          "type": "integer"
+        },
+        "players": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineTournamentsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "organizer_id": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "tournaments": {
+          "items": {
+            "$ref": "#/definitions/limitless.OnlineTournamentSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.OnlineWinnerRef": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.PlayerRanking": {
+      "properties": {
+        "country_name": {
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "player": {
+          "$ref": "#/definitions/limitless.PlayerRef"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "value": {
+          "type": "number"
+        },
+        "value_text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.PlayerRef": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.PlayerResponse": {
+      "properties": {
+        "all_results": {
+          "type": "boolean"
+        },
+        "country": {
+          "type": "string"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "money_won_usd": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "points_earned": {
+          "type": "integer"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/limitless.PlayerResult"
+          },
+          "type": "array"
+        },
+        "source": {
+          "type": "string"
+        },
+        "top_cuts": {
+          "items": {
+            "$ref": "#/definitions/limitless.TopCutStats"
+          },
+          "type": "array"
+        },
+        "travel_awards": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.PlayerResult": {
+      "properties": {
+        "cash_usd": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string"
+        },
+        "deck": {
+          "$ref": "#/definitions/limitless.DeckRef"
+        },
+        "decklist_id": {
+          "type": "string"
+        },
+        "decklist_url": {
+          "type": "string"
+        },
+        "match_history_url": {
+          "type": "string"
+        },
+        "placing": {
+          "type": "integer"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "season": {
+          "type": "string"
+        },
+        "tournament": {
+          "$ref": "#/definitions/limitless.TournamentRef"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.PlayersResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "players": {
+          "items": {
+            "$ref": "#/definitions/limitless.PlayerRanking"
+          },
+          "type": "array"
+        },
+        "q": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "zone": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.PocketCardResponse": {
+      "properties": {
+        "abilities": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardAbility"
+          },
+          "type": "array"
+        },
+        "artist": {
+          "type": "string"
+        },
+        "attacks": {
+          "items": {
+            "$ref": "#/definitions/limitless.CardAttack"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "effect": {
+          "type": "string"
+        },
+        "energy_type": {
+          "type": "string"
+        },
+        "evolves_from": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "flavor": {
+          "type": "string"
+        },
+        "hp": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "pack": {
+          "type": "string"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "retreat": {
+          "type": "integer"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "subtype": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "versions": {
+          "items": {
+            "$ref": "#/definitions/limitless.PocketCardVersion"
+          },
+          "type": "array"
+        },
+        "weakness": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.PocketCardSummary": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "energy_type": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.PocketCardVersion": {
+      "properties": {
+        "current": {
+          "type": "boolean"
+        },
+        "number": {
+          "type": "string"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.PocketCardsResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/limitless.PocketCardSummary"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "q": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "unique": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.Standing": {
+      "properties": {
+        "deck": {
+          "$ref": "#/definitions/limitless.DeckRef"
+        },
+        "decklist_id": {
+          "type": "string"
+        },
+        "decklist_url": {
+          "type": "string"
+        },
+        "placing": {
+          "type": "integer"
+        },
+        "player": {
+          "$ref": "#/definitions/limitless.PlayerRef"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.StreamMatch": {
+      "properties": {
+        "deck1": {
+          "$ref": "#/definitions/limitless.DeckRef"
+        },
+        "deck2": {
+          "$ref": "#/definitions/limitless.DeckRef"
+        },
+        "player1": {
+          "type": "string"
+        },
+        "player2": {
+          "type": "string"
+        },
+        "round": {
+          "type": "string"
+        },
+        "score": {
+          "type": "string"
+        },
+        "tournament": {
+          "$ref": "#/definitions/limitless.TournamentRef"
+        },
+        "video_url": {
+          "type": "string"
+        },
+        "winner": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.TopCutStats": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "first": {
+          "type": "integer"
+        },
+        "second": {
+          "type": "integer"
+        },
+        "top4": {
+          "type": "integer"
+        },
+        "top8": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.TournamentCardsResponse": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "deck": {
+          "type": "string"
+        },
+        "deck_name": {
+          "type": "string"
+        },
+        "decklist_count": {
+          "type": "integer"
+        },
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/limitless.AverageChoice"
+          },
+          "type": "array"
+        },
+        "division": {
+          "type": "string"
+        },
+        "divisions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/definitions/limitless.Format"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "players": {
+          "type": "integer"
+        },
+        "price_eur": {
+          "type": "number"
+        },
+        "price_usd": {
+          "type": "number"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/limitless.AverageCardSection"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.TournamentDeckStat": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "icons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "share_pct": {
+          "type": "number"
+        },
+        "url": {
+          "type": "string"
+        },
+        "variant_id": {
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/limitless.DeckVariantCount"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.TournamentRef": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "division": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.TournamentResponse": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "division": {
+          "type": "string"
+        },
+        "divisions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/definitions/limitless.Format"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "official_url": {
+          "type": "string"
+        },
+        "pairings_url": {
+          "type": "string"
+        },
+        "players": {
+          "type": "integer"
+        },
+        "roster_url": {
+          "type": "string"
+        },
+        "shop": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "standings": {
+          "items": {
+            "$ref": "#/definitions/limitless.Standing"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.TournamentStatisticsResponse": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "coverage_note": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/limitless.TournamentDeckStat"
+          },
+          "type": "array"
+        },
+        "division": {
+          "type": "string"
+        },
+        "divisions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/definitions/limitless.Format"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "labs_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pairings_url": {
+          "type": "string"
+        },
+        "players": {
+          "type": "integer"
+        },
+        "roster_url": {
+          "type": "string"
+        },
+        "stream_graphics": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.TournamentSummary": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/definitions/limitless.Format"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "info_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "players": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "winner": {
+          "$ref": "#/definitions/limitless.PlayerRef"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.TournamentsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "q": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "tournaments": {
+          "items": {
+            "$ref": "#/definitions/limitless.TournamentSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.cardPageResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.CardPageResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.cardResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.CardResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.cardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.CardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.deckCardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.DeckCardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.deckResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.DeckResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.decklistResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.DecklistResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.decklistsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.DecklistsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.decksResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.DecksResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.filtersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.FiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.gamesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.GamesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.japanTournamentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.JapanTournamentsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onePieceCardResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnePieceCardResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onePieceCardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnePieceCardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onlineMetagameFiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnlineMetagameFiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onlineMetagameResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnlineMetagameResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onlineOrganizerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnlineOrganizerResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onlinePairingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnlinePairingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onlineScheduleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnlineScheduleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onlineStandingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnlineStandingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onlineTournamentResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnlineTournamentResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.onlineTournamentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.OnlineTournamentsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.playerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.PlayerResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.playersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.PlayersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.pocketCardResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.PocketCardResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.pocketCardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.PocketCardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.tournamentCardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.TournamentCardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.tournamentResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.TournamentResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.tournamentStatisticsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.TournamentStatisticsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "limitless.tournamentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/limitless.TournamentsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/limitless/card": {
+      "get": {
+        "description": "Returns one card print's game text (HP, type, stage, ability, attacks, weakness, resistance, retreat), regulation mark, rarity and TCGplayer/Cardmarket prices. Japanese sets need lang=jp (original text) or lang=jp-en (English translation).",
+        "operationId": "limitless-card",
+        "parameters": [
+          {
+            "description": "Set code",
+            "in": "query",
+            "name": "set",
+            "required": true,
+            "type": "string",
+            "x-example": "TEF"
+          },
+          {
+            "description": "Card number in the set",
+            "in": "query",
+            "name": "number",
+            "required": true,
+            "type": "string",
+            "x-example": "97"
+          },
+          {
+            "description": "Card language; defaults to en",
+            "enum": [
+              "en",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "la",
+              "pt",
+              "jp",
+              "jp-en"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.cardResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG card print",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/card/page": {
+      "get": {
+        "description": "Returns the parts of a Limitless card page that the card detail route does not carry: artist, regulation mark, legality in Standard, Expanded and their Japanese forms (all_formats=true adds every block and historic format), every international and Japanese print with TCGplayer and Cardmarket prices, the latest tournament decklists that play the card with the total counts and the buy-button prices.",
+        "operationId": "limitless-card-page",
+        "parameters": [
+          {
+            "description": "Set code",
+            "in": "query",
+            "name": "set",
+            "required": true,
+            "type": "string",
+            "x-example": "TEF"
+          },
+          {
+            "description": "Card number within the set",
+            "in": "query",
+            "name": "number",
+            "required": true,
+            "type": "string",
+            "x-example": "97"
+          },
+          {
+            "description": "global (default) or japan for a City League print",
+            "enum": [
+              "global",
+              "japan"
+            ],
+            "in": "query",
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "description": "Also read the card's full format list (global cards only)",
+            "in": "query",
+            "name": "all_formats",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.cardPageResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG card's legality, prints and decklists",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/cards": {
+      "get": {
+        "description": "Searches the card database with plain names or the Limitless search syntax (type:fire hp>200 format:standard artist:...) and returns set, number, name, energy type, category, rarity and USD/EUR prices with the result total. lang=jp searches Japanese prints; jp-en uses English translations of them.",
+        "operationId": "limitless-cards",
+        "parameters": [
+          {
+            "description": "Card name or search syntax (max 200 characters)",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "pikachu"
+          },
+          {
+            "description": "Card language; defaults to en",
+            "enum": [
+              "en",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "la",
+              "pt",
+              "jp",
+              "jp-en",
+              "all"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "description": "prints = every print, cards = one print per card, text = one per unique text; defaults to prints",
+            "enum": [
+              "prints",
+              "cards",
+              "text"
+            ],
+            "in": "query",
+            "name": "unique",
+            "type": "string"
+          },
+          {
+            "description": "Sort order; defaults to set",
+            "enum": [
+              "set",
+              "name",
+              "type",
+              "usd",
+              "eur",
+              "pokedex",
+              "rarity"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page; defaults to 50",
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.cardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Limitless Pokémon TCG card database",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/deck": {
+      "get": {
+        "description": "Returns one archetype: its variants, total earnings and points, top-8 highlights, core cards with inclusion rates, latest tournament results with decklist IDs, recorded stream matches and most successful players.",
+        "operationId": "limitless-deck",
+        "parameters": [
+          {
+            "description": "Archetype ID from /limitless/decks",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "284"
+          },
+          {
+            "description": "Variant ID from the variants list; 0 is the archetype without a variant",
+            "in": "query",
+            "name": "variant",
+            "type": "string",
+            "x-example": "3"
+          },
+          {
+            "description": "Format or rotation code for the core cards and results",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "expanded"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.deckResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG deck archetype",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/deck/cards": {
+      "get": {
+        "description": "Returns the mean number of copies of every card across an archetype's tournament decklists in one format (the archetype's Cards tab): Pokémon, Trainer and Energy sections with the average count, set, number, print and TCGplayer/Cardmarket prices, the decklist count, the archetype's variants and every format that has decklists. Without format the most recent format is shown; variant narrows to one variant.",
+        "operationId": "limitless-deck-cards",
+        "parameters": [
+          {
+            "description": "Archetype ID from /limitless/decks",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "284"
+          },
+          {
+            "description": "Variant ID from the variants list of /limitless/deck",
+            "in": "query",
+            "name": "variant",
+            "type": "string",
+            "x-example": "3"
+          },
+          {
+            "description": "Format: standard, expanded, standard-jp, expanded-jp or a rotation code such as TEF-30C from the formats list of a previous response",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "TEF-30C"
+          },
+          {
+            "description": "Card language; defaults to en",
+            "enum": [
+              "en",
+              "jp",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "la",
+              "pt"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "description": "Print version; defaults to regular",
+            "enum": [
+              "regular",
+              "bling",
+              "cheapest",
+              "chaos"
+            ],
+            "in": "query",
+            "name": "mode",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.deckCardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG archetype's average card counts",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/decklist": {
+      "get": {
+        "description": "Returns one tournament decklist grouped into Pokémon, Trainer and Energy with counts, set codes, numbers and TCGplayer/Cardmarket prices, plus every placing achieved with the same list. lang translates card names; mode picks which print is shown.",
+        "operationId": "limitless-decklist",
+        "parameters": [
+          {
+            "description": "Decklist ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "29493"
+          },
+          {
+            "description": "Results database; defaults to global",
+            "enum": [
+              "global",
+              "japan"
+            ],
+            "in": "query",
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "description": "Card language; defaults to en",
+            "enum": [
+              "en",
+              "jp",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "la",
+              "pt"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "description": "Print shown for each card; defaults to regular",
+            "enum": [
+              "regular",
+              "bling",
+              "cheapest",
+              "chaos"
+            ],
+            "in": "query",
+            "name": "mode",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.decklistResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG decklist",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/decklists": {
+      "get": {
+        "description": "Returns tournament decklists with archetype, player, placing and tournament, newest tournaments first (sort=last) or ranked by the championship points the list earned (sort=rank), with the shared filters.",
+        "operationId": "limitless-decklists",
+        "parameters": [
+          {
+            "description": "Order; defaults to last",
+            "enum": [
+              "last",
+              "rank"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated time windows or season codes",
+            "in": "query",
+            "name": "time",
+            "type": "string",
+            "x-example": "12months"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated event types",
+            "in": "query",
+            "items": {
+              "enum": [
+                "regional",
+                "international",
+                "worlds",
+                "special",
+                "national",
+                "cl",
+                "rl",
+                "pbl",
+                "mbl",
+                "online",
+                "players_cup",
+                "invitational"
+              ],
+              "type": "string"
+            },
+            "name": "type",
+            "type": "array"
+          },
+          {
+            "description": "Comma-separated formats or rotation codes",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "standard"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated regions",
+            "in": "query",
+            "items": {
+              "enum": [
+                "eu",
+                "na",
+                "la",
+                "oc",
+                "asia",
+                "other"
+              ],
+              "type": "string"
+            },
+            "name": "region",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated divisions",
+            "in": "query",
+            "items": {
+              "enum": [
+                "ma",
+                "sr",
+                "jr"
+              ],
+              "type": "string"
+            },
+            "name": "division",
+            "type": "array"
+          },
+          {
+            "description": "1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page",
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.decklistsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Pokémon TCG tournament decklists",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/decks": {
+      "get": {
+        "description": "Returns deck archetypes ranked by championship points, earnings, day-2 finishes, top-8 finishes or wins, with each archetype's share. Without time or format the site shows the current standard format. variants=true splits archetypes into variants; q searches archetype names instead.",
+        "operationId": "limitless-decks",
+        "parameters": [
+          {
+            "description": "Archetype name search",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "dragapult"
+          },
+          {
+            "description": "Ranking metric; defaults to points",
+            "enum": [
+              "points",
+              "money",
+              "day2s",
+              "cuts",
+              "wins"
+            ],
+            "in": "query",
+            "name": "rank",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated time windows or season codes",
+            "in": "query",
+            "name": "time",
+            "type": "string",
+            "x-example": "12months"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated event types",
+            "in": "query",
+            "items": {
+              "enum": [
+                "regional",
+                "international",
+                "worlds",
+                "special",
+                "national",
+                "cl",
+                "rl",
+                "pbl",
+                "mbl",
+                "online",
+                "players_cup",
+                "invitational"
+              ],
+              "type": "string"
+            },
+            "name": "type",
+            "type": "array"
+          },
+          {
+            "description": "Comma-separated formats or rotation codes",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "standard"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated regions",
+            "in": "query",
+            "items": {
+              "enum": [
+                "eu",
+                "na",
+                "la",
+                "oc",
+                "asia",
+                "other"
+              ],
+              "type": "string"
+            },
+            "name": "region",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated divisions",
+            "in": "query",
+            "items": {
+              "enum": [
+                "ma",
+                "sr",
+                "jr"
+              ],
+              "type": "string"
+            },
+            "name": "division",
+            "type": "array"
+          },
+          {
+            "description": "Split archetypes into variants",
+            "in": "query",
+            "name": "variants",
+            "type": "boolean"
+          },
+          {
+            "description": "1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page",
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.decksResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Pokémon TCG metagame by archetype",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/filters": {
+      "get": {
+        "description": "Returns the live value space of every Limitless results-database filter: time windows and seasons, event types, formats and rotation-specific format codes, regions, divisions, player rating zones and rank metrics, plus the card-search and decklist options. Use it before filtering tournaments, decks, decklists or players.",
+        "operationId": "limitless-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.filtersResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Limitless TCG filter values",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/games": {
+      "get": {
+        "description": "Returns every game on the Limitless online tournament platform (play.limitlesstcg.com) with its format and platform IDs and whether it has metagame stats. Use a game and format ID with /limitless/online/tournaments.",
+        "operationId": "limitless-games",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.gamesResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Limitless online-platform games",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/onepiece/card": {
+      "get": {
+        "description": "Returns one One Piece card print from Limitless: category, color, attribute, types, cost, power, counter, life, effect and trigger text, rarity, set, block, art style, illustrator, release date and TCGplayer/Cardmarket prices. variant selects an alternate-art print (the variant value on /limitless/onepiece/cards rows); lang=jp returns the Japanese text.",
+        "operationId": "limitless-onepiece-card",
+        "parameters": [
+          {
+            "description": "Card ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "OP01-001"
+          },
+          {
+            "description": "Print variant; 0 (default) is the base print",
+            "in": "query",
+            "name": "variant",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Text language; defaults to en",
+            "enum": [
+              "en",
+              "jp"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onePieceCardResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a One Piece Card Game card",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/onepiece/cards": {
+      "get": {
+        "description": "Searches the Limitless One Piece Card Game database (onepiece.limitlesstcg.com) by name or the site's search syntax and returns card ID, variant, language, name, category, rarity, image and USD/EUR prices, with the total count. Japanese prints carry Japanese names, so search them with Japanese text.",
+        "operationId": "limitless-onepiece-cards",
+        "parameters": [
+          {
+            "description": "Card name or Limitless search syntax (max 200 characters)",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "luffy"
+          },
+          {
+            "description": "Card language; defaults to en",
+            "enum": [
+              "en",
+              "jp",
+              "all"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "description": "prints (default), cards (one print per card) or text (one print per language)",
+            "enum": [
+              "prints",
+              "cards",
+              "text"
+            ],
+            "in": "query",
+            "name": "unique",
+            "type": "string"
+          },
+          {
+            "description": "Sort order; defaults to set",
+            "enum": [
+              "set",
+              "id",
+              "name",
+              "category",
+              "color",
+              "cost",
+              "power",
+              "rarity",
+              "usd",
+              "eur"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page; defaults to 50",
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onePieceCardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the One Piece Card Game database",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/online/metagame": {
+      "get": {
+        "description": "Returns the archetype breakdown of online tournaments on play.limitlesstcg.com for one game (Pokémon TCG, One Piece, Digimon or Pokémon TCG Pocket), format and set window: deck count, share, win-loss-tie record and win rate per archetype, with the tournament, player and match totals. Without format or set the page's current default window is used. Get every format, set and rotation from /limitless/online/metagame/filters.",
+        "operationId": "limitless-online-metagame",
+        "parameters": [
+          {
+            "description": "Game; defaults to PTCG",
+            "enum": [
+              "PTCG",
+              "OP",
+              "DCG",
+              "POCKET"
+            ],
+            "in": "query",
+            "name": "game",
+            "type": "string"
+          },
+          {
+            "description": "Format value for the game from /limitless/online/metagame/filters (PTCG standard, expanded, block, Worlds, WOTC and other formats; OP standard or extra; DCG standard or uc; POCKET standard or noex)",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "standard"
+          },
+          {
+            "description": "Set window code from /limitless/online/metagame/filters, for formats that have set windows",
+            "in": "query",
+            "name": "set",
+            "type": "string",
+            "x-example": "DLR"
+          },
+          {
+            "description": "Rotation year of the set; required with set for the PTCG standard format, rejected elsewhere",
+            "in": "query",
+            "name": "rotation",
+            "type": "string",
+            "x-example": "2026"
+          },
+          {
+            "description": "Combine related deck variants into one archetype (PTCG, DCG and POCKET only)",
+            "in": "query",
+            "name": "combine",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onlineMetagameResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Limitless online metagame",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/online/metagame/filters": {
+      "get": {
+        "description": "Returns the live game, format and set-window values of the play.limitlesstcg.com metagame for one game and format: every format with its group, every set window with its rotation year (PTCG standard) and the default set, and whether the game supports combining deck variants. Set windows differ per format, so pass the format you want to browse.",
+        "operationId": "limitless-online-metagame-filters",
+        "parameters": [
+          {
+            "description": "Game; defaults to PTCG",
+            "enum": [
+              "PTCG",
+              "OP",
+              "DCG",
+              "POCKET"
+            ],
+            "in": "query",
+            "name": "game",
+            "type": "string"
+          },
+          {
+            "description": "Format whose set windows to list; defaults to the game's default format",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "standard"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onlineMetagameFiltersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Limitless online metagame filter values",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/online/organizer": {
+      "get": {
+        "description": "Returns one online tournament organizer's public profile from play.limitlesstcg.com: name, description (text and HTML) with its links, contact and social links, logo, the series it runs and every in-progress, upcoming and completed tournament with registrations or winners. Organizer IDs come from the organizer_id of /limitless/online/tournaments and the organizer of /limitless/online/schedule.",
+        "operationId": "limitless-online-organizer",
+        "parameters": [
+          {
+            "description": "Organizer ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onlineOrganizerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Limitless online tournament organizer",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/online/pairings": {
+      "get": {
+        "description": "Returns every match of an online tournament with round, phase, table or bracket label, both players, the winner and a result class (player1, player2, tie, double_loss, bye, tardiness_loss, pending, unknown).",
+        "operationId": "limitless-online-pairings",
+        "parameters": [
+          {
+            "description": "24-character tournament ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "6afa7002ee43ef7891475ea2"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onlinePairingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Limitless online tournament's pairings",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/online/schedule": {
+      "get": {
+        "description": "Returns the online tournament platform's upcoming, ongoing or completed tournament list across every game with the site's own filters: game, format, platform and type (online, in-person, 3v3 and tags). Upcoming rows carry the registration count, capacity and registration link; completed rows carry the winner; every row keeps the data attributes the page publishes. Completed supports a time window (7days, 4weeks, 3months, any number of days, weeks or months, or all) and paging. Use /limitless/online/tournaments for the platform's JSON listing of finished events by game, format and organizer.",
+        "operationId": "limitless-online-schedule",
+        "parameters": [
+          {
+            "description": "Which list; defaults to upcoming",
+            "enum": [
+              "upcoming",
+              "ongoing",
+              "completed"
+            ],
+            "in": "query",
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated game IDs from /limitless/games",
+            "in": "query",
+            "items": {
+              "enum": [
+                "PTCG",
+                "VGC",
+                "OP",
+                "DCG",
+                "FW",
+                "DBS",
+                "BSS",
+                "GUNDAM",
+                "LORCANA",
+                "SWU",
+                "RB",
+                "POCKET",
+                "PGO",
+                "other"
+              ],
+              "type": "string"
+            },
+            "name": "game",
+            "type": "array"
+          },
+          {
+            "description": "Comma-separated format IDs from /limitless/games",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "STANDARD"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated platform codes",
+            "in": "query",
+            "items": {
+              "enum": [
+                "PTCGL",
+                "PTCGO",
+                "SIM",
+                "CAM",
+                "SWITCH",
+                "PB",
+                "TTS"
+              ],
+              "type": "string"
+            },
+            "name": "platform",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated tournament types and tags",
+            "in": "query",
+            "items": {
+              "enum": [
+                "online",
+                "irl",
+                "3v3",
+                "featured",
+                "special",
+                "multideck"
+              ],
+              "type": "string"
+            },
+            "name": "type",
+            "type": "array"
+          },
+          {
+            "description": "Completed only: all or a window such as 7days, 4weeks, 3months or 90days; omitted means the past 4 weeks",
+            "in": "query",
+            "name": "time",
+            "type": "string",
+            "x-example": "7days"
+          },
+          {
+            "description": "Completed only: 1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Completed only: rows per page",
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onlineScheduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List upcoming, ongoing or completed Limitless online tournaments",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/online/standings": {
+      "get": {
+        "description": "Returns every player's placing, win-loss-tie record, drop round, auto-assigned deck type and submitted decklist or team (the decklist shape differs by game).",
+        "operationId": "limitless-online-standings",
+        "parameters": [
+          {
+            "description": "24-character tournament ID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "6afa7002ee43ef7891475ea2"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onlineStandingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Limitless online tournament's standings",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/online/tournament": {
+      "get": {
+        "description": "Returns one online tournament's organizer, platform, decklist and visibility flags, phase structure (Swiss, brackets, rounds, best-of) and custom bans or rules.",
+        "operationId": "limitless-online-tournament",
+        "parameters": [
+          {
+            "description": "24-character tournament ID from /limitless/online/tournaments",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "6afa7002ee43ef7891475ea2"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onlineTournamentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Limitless online tournament",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/online/tournaments": {
+      "get": {
+        "description": "Returns tournaments run on play.limitlesstcg.com for any supported game (Pokémon TCG, VGC, Pocket, One Piece, Lorcana and more), most recent first, with game, format, date, player count and organizer ID.",
+        "operationId": "limitless-online-tournaments",
+        "parameters": [
+          {
+            "description": "Game ID from /limitless/games",
+            "enum": [
+              "PTCG",
+              "VGC",
+              "OP",
+              "DCG",
+              "FW",
+              "DBS",
+              "BSS",
+              "GUNDAM",
+              "LORCANA",
+              "SWU",
+              "RB",
+              "POCKET",
+              "PGO",
+              "other"
+            ],
+            "in": "query",
+            "name": "game",
+            "type": "string"
+          },
+          {
+            "description": "Format ID of the chosen game from /limitless/games",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "STANDARD"
+          },
+          {
+            "description": "Organizer ID",
+            "in": "query",
+            "name": "organizer_id",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page, 1-500; defaults to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 50
+          },
+          {
+            "description": "1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.onlineTournamentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Limitless online-platform tournaments",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/player": {
+      "get": {
+        "description": "Returns one player's country, social links, career earnings, points, travel awards, top-cut counts and tournament finishes with archetype, decklist ID, cash and points. all_results returns the complete history grouped by season, optionally filtered.",
+        "operationId": "limitless-player",
+        "parameters": [
+          {
+            "description": "Player ID from /limitless/players (City League IDs such as 0028178916 with source=japan)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "5163"
+          },
+          {
+            "description": "Results database; defaults to global",
+            "enum": [
+              "global",
+              "japan"
+            ],
+            "in": "query",
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "description": "Return the complete tournament history instead of the latest finishes",
+            "in": "query",
+            "name": "all_results",
+            "type": "boolean"
+          },
+          {
+            "description": "With all_results: comma-separated time windows or season codes",
+            "in": "query",
+            "name": "time",
+            "type": "string",
+            "x-example": "2526"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "With all_results: comma-separated event types",
+            "in": "query",
+            "items": {
+              "enum": [
+                "regional",
+                "international",
+                "worlds",
+                "special",
+                "national",
+                "cl",
+                "rl",
+                "pbl",
+                "mbl",
+                "online",
+                "players_cup",
+                "invitational"
+              ],
+              "type": "string"
+            },
+            "name": "type",
+            "type": "array"
+          },
+          {
+            "description": "With all_results: comma-separated formats or rotation codes",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "standard"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "With all_results: comma-separated regions",
+            "in": "query",
+            "items": {
+              "enum": [
+                "eu",
+                "na",
+                "la",
+                "oc",
+                "asia",
+                "other"
+              ],
+              "type": "string"
+            },
+            "name": "region",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "With all_results: comma-separated divisions",
+            "in": "query",
+            "items": {
+              "enum": [
+                "ma",
+                "sr",
+                "jr"
+              ],
+              "type": "string"
+            },
+            "name": "division",
+            "type": "array"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.playerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG player profile",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/players": {
+      "get": {
+        "description": "Returns players ranked by championship points, earnings, day-2 finishes, top-8 finishes, wins or travel awards for a rating zone (region or country) and the shared event filters, with country and social links. q searches player names instead.",
+        "operationId": "limitless-players",
+        "parameters": [
+          {
+            "description": "Player name search",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "karjala"
+          },
+          {
+            "description": "Ranking metric; defaults to points",
+            "enum": [
+              "points",
+              "money",
+              "day2s",
+              "cuts",
+              "wins",
+              "awards"
+            ],
+            "in": "query",
+            "name": "rank",
+            "type": "string"
+          },
+          {
+            "description": "Rating zone: all, eu, na, la, oc, asia, other or a two-letter country code from /limitless/filters",
+            "in": "query",
+            "name": "zone",
+            "type": "string",
+            "x-example": "JP"
+          },
+          {
+            "description": "Comma-separated time windows or season codes",
+            "in": "query",
+            "name": "time",
+            "type": "string",
+            "x-example": "2526"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated event types",
+            "in": "query",
+            "items": {
+              "enum": [
+                "regional",
+                "international",
+                "worlds",
+                "special",
+                "national",
+                "cl",
+                "rl",
+                "pbl",
+                "mbl",
+                "online",
+                "players_cup",
+                "invitational"
+              ],
+              "type": "string"
+            },
+            "name": "type",
+            "type": "array"
+          },
+          {
+            "description": "Comma-separated formats or rotation codes",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "standard"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated regions",
+            "in": "query",
+            "items": {
+              "enum": [
+                "eu",
+                "na",
+                "la",
+                "oc",
+                "asia",
+                "other"
+              ],
+              "type": "string"
+            },
+            "name": "region",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated divisions",
+            "in": "query",
+            "items": {
+              "enum": [
+                "ma",
+                "sr",
+                "jr"
+              ],
+              "type": "string"
+            },
+            "name": "division",
+            "type": "array"
+          },
+          {
+            "description": "1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page",
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.playersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Pokémon TCG player leaderboard",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/pocket/card": {
+      "get": {
+        "description": "Returns one Pokémon TCG Pocket card print from Limitless: HP, energy type, stage or trainer subtype, abilities, attacks with energy cost and damage, trainer effect, weakness, retreat, artist, flavor text, rarity, booster pack and every other print of the card.",
+        "operationId": "limitless-pocket-card",
+        "parameters": [
+          {
+            "description": "Pocket set code from /limitless/pocket/cards",
+            "in": "query",
+            "name": "set",
+            "required": true,
+            "type": "string",
+            "x-example": "A1"
+          },
+          {
+            "description": "Card number in the set",
+            "in": "query",
+            "name": "number",
+            "required": true,
+            "type": "string",
+            "x-example": "227"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.pocketCardResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG Pocket card",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/pocket/cards": {
+      "get": {
+        "description": "Searches the Limitless Pokémon TCG Pocket card database (pocket.limitlesstcg.com) by name or the site's search syntax (type:fire, set:A1, name:pikachu) and returns set, number, name, energy type, category, rarity and image for every print, with the total count.",
+        "operationId": "limitless-pocket-cards",
+        "parameters": [
+          {
+            "description": "Card name or Limitless search syntax (max 200 characters)",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "pikachu"
+          },
+          {
+            "description": "prints (default, every print) or cards (one print per card)",
+            "enum": [
+              "prints",
+              "cards"
+            ],
+            "in": "query",
+            "name": "unique",
+            "type": "string"
+          },
+          {
+            "description": "Sort order; defaults to set",
+            "enum": [
+              "set",
+              "name",
+              "type",
+              "rarity",
+              "pokedex"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page; defaults to 50",
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.pocketCardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Pokémon TCG Pocket card database",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/tournament": {
+      "get": {
+        "description": "Returns one tournament's name, date, country, player count, format and final standings with each player's archetype and decklist ID. Global events have masters, seniors and juniors divisions; City League events (source=japan) have one.",
+        "operationId": "limitless-tournament",
+        "parameters": [
+          {
+            "description": "Tournament ID from /limitless/tournaments or /limitless/tournaments/japan",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "584"
+          },
+          {
+            "description": "Results database; defaults to global",
+            "enum": [
+              "global",
+              "japan"
+            ],
+            "in": "query",
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "description": "Age division of a global event; defaults to masters",
+            "enum": [
+              "masters",
+              "seniors",
+              "juniors"
+            ],
+            "in": "query",
+            "name": "division",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.tournamentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG tournament's standings",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/tournament/cards": {
+      "get": {
+        "description": "Returns the mean number of copies of every card in one archetype's decklists at a global tournament (the event's Cards tab): Pokémon, Trainer and Energy sections with the average count, set, number, print and TCGplayer/Cardmarket prices, the number of decklists behind it and the list of every archetype that has decklists at the event. Without deck the page shows the event's most played archetype. City League events have no cards tab.",
+        "operationId": "limitless-tournament-cards",
+        "parameters": [
+          {
+            "description": "Tournament ID from /limitless/tournaments",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "500"
+          },
+          {
+            "description": "Age division; defaults to masters",
+            "enum": [
+              "masters",
+              "seniors",
+              "juniors"
+            ],
+            "in": "query",
+            "name": "division",
+            "type": "string"
+          },
+          {
+            "description": "Archetype key from the decks list of a previous response, an archetype id with an optional variant such as 267 or 284.30",
+            "in": "query",
+            "name": "deck",
+            "type": "string",
+            "x-example": "284.30"
+          },
+          {
+            "description": "Card language; defaults to en",
+            "enum": [
+              "en",
+              "jp",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "la",
+              "pt"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "description": "Print version; defaults to regular",
+            "enum": [
+              "regular",
+              "bling",
+              "cheapest",
+              "chaos"
+            ],
+            "in": "query",
+            "name": "mode",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.tournamentCardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG tournament's average card counts",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/tournament/statistics": {
+      "get": {
+        "description": "Returns one global tournament's \"Most successful decks\" table: every archetype's deck count, share of the field, championship points and the sub-variants behind the count, plus the event header and stream graphics. coverage_note says which part of the event the table covers (for example phase 2 or top 8). City League events have no statistics tab.",
+        "operationId": "limitless-tournament-statistics",
+        "parameters": [
+          {
+            "description": "Tournament ID from /limitless/tournaments",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "584"
+          },
+          {
+            "description": "Age division; defaults to masters",
+            "enum": [
+              "masters",
+              "seniors",
+              "juniors"
+            ],
+            "in": "query",
+            "name": "division",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.tournamentStatisticsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pokémon TCG tournament's archetype statistics",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/tournaments": {
+      "get": {
+        "description": "Returns completed premier Pokémon TCG tournaments from the Limitless results database (Regionals, Internationals, Worlds, Champions League, leagues and more), newest first, with date, country, format, player count and winner. Filters are comma-separated multi-selects; q switches to the site's tournament-name search.",
+        "operationId": "limitless-tournaments",
+        "parameters": [
+          {
+            "description": "Tournament name search (max 200 characters)",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "Gdansk"
+          },
+          {
+            "description": "Comma-separated time windows: modern, legacy, 1months, 3months, 6months, 12months or a season code such as 2526 (2025-2026)",
+            "in": "query",
+            "name": "time",
+            "type": "string",
+            "x-example": "2526"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated event types",
+            "in": "query",
+            "items": {
+              "enum": [
+                "regional",
+                "international",
+                "worlds",
+                "special",
+                "national",
+                "cl",
+                "rl",
+                "pbl",
+                "mbl",
+                "online",
+                "players_cup",
+                "invitational"
+              ],
+              "type": "string"
+            },
+            "name": "type",
+            "type": "array"
+          },
+          {
+            "description": "Comma-separated formats: standard, expanded, standard-jp, expanded-jp or a rotation code such as TEF-30C from /limitless/filters",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "standard"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated regions",
+            "in": "query",
+            "items": {
+              "enum": [
+                "eu",
+                "na",
+                "la",
+                "oc",
+                "asia",
+                "other"
+              ],
+              "type": "string"
+            },
+            "name": "region",
+            "type": "array"
+          },
+          {
+            "description": "1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page",
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.tournamentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List completed Pokémon TCG tournaments",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/tournaments/japan": {
+      "get": {
+        "description": "Returns Japanese City League tournaments, newest first, with date, prefecture, shop and the winning deck's sprites and decklist ID. Use an id with /limitless/tournament and source=japan.",
+        "operationId": "limitless-tournaments-japan",
+        "parameters": [
+          {
+            "description": "1-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page",
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.japanTournamentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Japanese City League results",
+        "tags": [
+          "limitless"
+        ]
+      }
+    },
+    "/limitless/tournaments/upcoming": {
+      "get": {
+        "description": "Returns announced premier Pokémon TCG tournaments that have not happened yet, soonest first, with date, country, format and a link to the official event page. time narrows the calendar to a season (for example 2627) or window.",
+        "operationId": "limitless-tournaments-upcoming",
+        "parameters": [
+          {
+            "description": "Comma-separated time windows or season codes such as 2627 (2026-2027); legacy and past seasons return no rows",
+            "in": "query",
+            "name": "time",
+            "type": "string",
+            "x-example": "2627"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated event types",
+            "in": "query",
+            "items": {
+              "enum": [
+                "regional",
+                "international",
+                "worlds",
+                "special",
+                "national",
+                "cl",
+                "rl",
+                "pbl",
+                "mbl",
+                "online",
+                "players_cup",
+                "invitational"
+              ],
+              "type": "string"
+            },
+            "name": "type",
+            "type": "array"
+          },
+          {
+            "description": "Comma-separated formats: standard, expanded, standard-jp, expanded-jp or a rotation code",
+            "in": "query",
+            "name": "format",
+            "type": "string",
+            "x-example": "standard"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated regions",
+            "in": "query",
+            "items": {
+              "enum": [
+                "eu",
+                "na",
+                "la",
+                "oc",
+                "asia",
+                "other"
+              ],
+              "type": "string"
+            },
+            "name": "region",
+            "type": "array"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/limitless.tournamentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List upcoming Pokémon TCG tournaments",
+        "tags": [
+          "limitless"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "limitless"
+    }
+  ]
+}
